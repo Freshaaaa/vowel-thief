@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Thief — restore the stolen vowels</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ START SCREEN ============ -->
+  <section id="screen-start" class="screen">
+    <div class="thief-mark" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="96" height="96">
+        <circle cx="60" cy="46" r="26" fill="#f59e0b"/>
+        <rect x="34" y="38" width="52" height="12" rx="6" fill="#111827"/>
+        <circle cx="50" cy="44" r="4" fill="#fff"/>
+        <circle cx="70" cy="44" r="4" fill="#fff"/>
+        <path d="M52 58 Q60 64 68 58" stroke="#111827" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M38 74 Q60 66 82 74 L88 112 L32 112 Z" fill="#1e293b"/>
+        <path d="M30 96 L52 108 L44 118 L22 106 Z" fill="#f59e0b"/>
+        <text x="60" y="20" text-anchor="middle" font-size="14" fill="#f59e0b" font-weight="bold">A E I O U</text>
+      </svg>
+    </div>
+    <h1>VOWEL THIEF</h1>
+    <p class="tagline">A thief stole every vowel in town.<br>Restore the words. Catch the thief.</p>
+
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>Read the clue.</b> Each case is a word with its vowels stolen — only the consonants are left.</li>
+        <li><b>Fill the blanks.</b> Click a blank, then click a vowel (or just type A E I O U on your keyboard). Backspace clears a blank.</li>
+        <li><b>Beat the thief.</b> Finish the word before the escape timer runs out. Wrong words cost a life — you have 3. Ten cases per game; streaks multiply your points.</li>
+      </ol>
+      <p class="twist"><b>The twist:</b> you never see the word — only its skeleton and a clue. Every guess is deduction, not spelling.</p>
+    </div>
+
+    <button id="btn-start" class="big-btn">START THE HUNT</button>
+    <p class="hint">Keyboard: A E I O U to fill · Backspace to clear · Enter to check</p>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section id="screen-game" class="screen hidden">
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">STREAK</span><span id="hud-streak" class="hud-value">×0</span></div>
+      <div class="hud-item"><span class="hud-label">LIVES</span><span id="hud-lives" class="hud-value hearts">♥♥♥</span></div>
+      <div class="hud-item"><span class="hud-label">CASE</span><span id="hud-case" class="hud-value">1 / 10</span></div>
+    </header>
+
+    <div class="escape">
+      <span class="escape-label">THE THIEF IS ESCAPING…</span>
+      <div class="timer-bar"><div id="timer-fill"></div></div>
+      <span id="timer-text" class="timer-text">30s</span>
+    </div>
+
+    <div class="clue-box">
+      <span class="clue-label">CLUE</span>
+      <p id="clue-text"></p>
+    </div>
+
+    <div id="word-row" class="word-row" aria-label="word"></div>
+
+    <div id="message" class="message"></div>
+
+    <div class="vowel-tray" id="vowel-tray">
+      <button class="vowel-btn" data-vowel="A">A</button>
+      <button class="vowel-btn" data-vowel="E">E</button>
+      <button class="vowel-btn" data-vowel="I">I</button>
+      <button class="vowel-btn" data-vowel="O">O</button>
+      <button class="vowel-btn" data-vowel="U">U</button>
+    </div>
+    <p class="hint">Click a blank, then a vowel — or type the vowel key. Click a filled blank to clear it.</p>
+  </section>
+
+  <!-- ============ END SCREEN ============ -->
+  <section id="screen-end" class="screen hidden">
+    <h1 id="end-title">CASE CLOSED!</h1>
+    <p class="tagline" id="end-subtitle">The thief is behind bars. Every vowel is home.</p>
+    <div class="score-card">
+      <div class="final-score"><span class="hud-label">FINAL SCORE</span><span id="end-score">0</span></div>
+      <div class="stats">
+        <div><span class="hud-label">WORDS SOLVED</span><b id="end-solved">0 / 10</b></div>
+        <div><span class="hud-label">BEST STREAK</span><b id="end-streak">0</b></div>
+        <div><span class="hud-label">ACCURACY</span><b id="end-accuracy">0%</b></div>
+      </div>
+    </div>
+    <button id="btn-again" class="big-btn">PLAY AGAIN</button>
+  </section>
+
+</div>
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

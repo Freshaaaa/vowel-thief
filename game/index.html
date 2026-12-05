@@ -33,13 +33,16 @@
         <li><b>Read the clue.</b> Each case is a word with its vowels stolen — only the consonants are left.</li>
         <li><b>Fill the blanks.</b> Click a blank, then click a vowel (or just type A E I O U on your keyboard). Backspace clears a blank.</li>
         <li><b>Beat the thief.</b> Finish the word before the escape timer runs out. Wrong words cost a life — you have 3. Ten cases per game: 3 easy, 4 medium, 3 hard — harder words pay more, and solving in a row builds your combo multiplier up to ×3.</li>
-      <li><b>Stuck?</b> You have 2 hints per game: a hint reveals one vowel for free.</li>
+      <li><b>Watch for anagrams.</b> Cases 3, 6 and 9 are scrambled: the thief jumbled the whole word. Click the letters in order to rebuild it — or just type the word.</li>
+      <li><b>Stuck?</b> You have 2 hints per game: a hint reveals one vowel (or places one letter in an anagram) for free.</li>
       </ol>
       <p class="twist"><b>The twist:</b> you never see the word — only its skeleton and a clue. Every guess is deduction, not spelling.</p>
     </div>
 
     <button id="btn-start" class="big-btn">START THE HUNT</button>
     <p class="hint">Keyboard: A E I O U to fill · Backspace to clear · Enter to check</p>
+    <p class="best-line">BEST SCORE: <b id="best-score">0</b></p>
+    <button id="btn-sound" class="sound-btn">SOUND: ON</button>
   </section>
 
   <!-- ============ GAME SCREEN ============ -->
@@ -67,6 +70,13 @@
 
     <div id="word-row" class="word-row" aria-label="word"></div>
 
+    <!-- Anagram hunt: unscramble the stolen word (cases 3, 6, 9). -->
+    <div id="anagram-area" class="hidden">
+      <div id="build-row" class="word-row" aria-label="your word"></div>
+      <div id="letter-bank" class="word-row" aria-label="shuffled letters"></div>
+      <button id="btn-clear" class="hint-btn">CLEAR</button>
+    </div>
+
     <div id="message" class="message"></div>
 
     <div class="vowel-tray" id="vowel-tray">
@@ -76,7 +86,7 @@
       <button class="vowel-btn" data-vowel="O">O</button>
       <button class="vowel-btn" data-vowel="U">U</button>
     </div>
-    <p class="hint">Click a blank, then a vowel — or type the vowel key. Click a filled blank to clear it.</p>
+    <p class="hint" id="mode-hint">Click a blank, then a vowel — or type the vowel key. Click a filled blank to clear it.</p>
     <button id="btn-hint" class="hint-btn">HINT — reveal a vowel (2 left)</button>
   </section>
 
@@ -92,6 +102,7 @@
         <div><span class="hud-label">HINTS USED</span><b id="end-hints">0</b></div>
         <div><span class="hud-label">ACCURACY</span><b id="end-accuracy">0%</b></div>
       </div>
+      <p class="best-line">BEST SCORE: <b id="end-best">0</b></p>
     </div>
     <button id="btn-again" class="big-btn">PLAY AGAIN</button>
   </section>

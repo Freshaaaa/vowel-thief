@@ -14,7 +14,13 @@ vowels to solve the word before the thief escapes.
   cost a life (3 lives). Ten cases per game — 3 easy, 4 medium, 3 hard —
   and harder words pay more. Solving in a row builds your combo
   multiplier up to ×3. Stuck? You have 2 hints per game; a hint reveals
-  one vowel for free.
+  one vowel (or places one letter in an anagram) for free.
+- **Watch for anagrams**: cases 3, 6 and 9 are scrambled — the thief
+  jumbled the whole word. Click the letters in order to rebuild it, or
+  just type the word. Each case is a stop on the chase (the word's
+  category picks the location, from The Bakery to The Observatory).
+- **Best score** is saved on your device, and the game plays little
+  beeps (sound toggle on the start screen).
 - **The twist**: you never see the word — only its skeleton and a clue.
   Every guess is deduction, not spelling.
 
@@ -36,7 +42,8 @@ node serve.ts   # or: python3 -m http.server -d game
 - `game/words.js` — the word list: 150 words, each with a clue, a
   difficulty tier (1-3) and a category. A game deals 3/4/3 across tiers.
 - `game/game.js` — game logic: tiered cases, per-tier timer and points,
-  combo multiplier, 2 hints per game, lives, case progress dots, scoring.
+  combo multiplier, 2 hints per game, lives, case progress dots, scoring,
+  anagram cases (3, 6, 9), best score, sound effects.
 - `screenshots/` — 4 real renders: start, a round in progress, a correct
   answer, and the end screen.
 - `vendor/makefun-game.ts` — the dossier library, copied unchanged

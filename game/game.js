@@ -4,21 +4,34 @@
 
 var VOWELS = ['A', 'E', 'I', 'O', 'U'];
 var CASES_PER_GAME = 10;
-var TIME_PER_WORD = 30; // seconds
 var START_LIVES = 3;
+var START_HINTS = 2;
+// A game deals 3 easy, 4 medium, 3 hard cases, in that order: the hunt gets
+// harder as the thief runs. Harder words pay more and allow more time.
+var TIER_DEAL = [3, 4, 3];
+var TIER_TIME = { 1: 25, 2: 30, 3: 40 }; // seconds per word
+var TIER_BASE = { 1: 100, 2: 150, 3: 200 }; // base points per word
+// Combo multiplier from the streak: x1 at 0-2, x2 at 3-5, x3 at 6+.
+function comboMult(streak) { return Math.min(3, 1 + Math.floor(streak / 3)); }
 
 var state = {
   score: 0,
   streak: 0,
   bestStreak: 0,
+  bestMult: 1,
   lives: START_LIVES,
+  hints: START_HINTS,
+  hintsUsed: 0,
   caseIndex: 0,
   words: [],        // the 10 cases for this game
+  results: [],      // per case: 'pending' | 'current' | 'solved' | 'failed'
   word: '',         // current word
+  tier: 1,          // current word's tier
   filled: [],       // vowel typed into each blank, or null
   blankPos: [],     // indices in the word that are blanks
   selected: 0,      // which blank is selected
-  timeLeft: TIME_PER_WORD,
+  timeLeft: TIER_TIME[1],
+  timeLimit: TIER_TIME[1],
   timer: null,
   locked: false,    // true while feedback shows, input ignored
   attempts: 0,      // checkWord calls (for accuracy)
@@ -52,11 +65,20 @@ function startGame() {
   state.score = 0;
   state.streak = 0;
   state.bestStreak = 0;
+  state.bestMult = 1;
   state.lives = START_LIVES;
+  state.hints = START_HINTS;
+  state.hintsUsed = 0;
   state.caseIndex = 0;
   state.attempts = 0;
   state.solved = 0;
-  state.words = shuffle(WORDS).slice(0, CASES_PER_GAME);
+  // Deal 3 easy, 4 medium, 3 hard: shuffle within each tier, take the deal.
+  state.words = [];
+  for (var t = 1; t <= 3; t++) {
+    var pool = shuffle(WORDS.filter(function (x) { return x.t === t; }));
+    state.words = state.words.concat(pool.slice(0, TIER_DEAL[t - 1]));
+  }
+  state.results = state.words.map(function () { return 'pending'; });
   showScreen('game');
   nextWord();
 }
@@ -65,15 +87,21 @@ function nextWord() {
   if (state.caseIndex >= state.words.length) { endGame(true); return; }
   var entry = state.words[state.caseIndex];
   state.word = entry.w;
+  state.tier = entry.t || 1;
   state.blankPos = [];
   for (var i = 0; i < state.word.length; i++) {
     if (isVowel(state.word[i])) state.blankPos.push(i);
   }
   state.filled = state.blankPos.map(function () { return null; });
   state.selected = 0;
-  state.timeLeft = TIME_PER_WORD;
+  state.timeLimit = TIER_TIME[state.tier];
+  state.timeLeft = state.timeLimit;
   state.locked = false;
+  state.results[state.caseIndex] = 'current';
   $('clue-text').textContent = entry.c;
+  // Case file: category, length and how many vowels were stolen.
+  $('case-file').textContent = (entry.k || 'WORD') + ' · ' + state.word.length +
+    ' LETTERS · ' + state.blankPos.length + ' VOWELS STOLEN · TIER ' + state.tier;
   setMessage('', '');
   buildTiles();
   updateHUD();
@@ -108,7 +136,12 @@ function paintSelection() {
   tiles.forEach(function (tile, i) {
     tile.classList.toggle('selected', i === state.selected && !state.locked);
     tile.classList.toggle('filled', state.filled[i] !== null);
-    if (state.filled[i] !== null) tile.textContent = state.filled[i];
+    // A blank that becomes empty again (cleared, or cleared after a wrong
+    // answer) must show empty: leaving the old letter on it lies to the
+    // player. Feedback colours are also cleared here; the retry starts clean.
+    tile.classList.remove('wrong');
+    tile.classList.remove('correct');
+    tile.textContent = state.filled[i] !== null ? state.filled[i] : '';
   });
 }
 
@@ -160,6 +193,29 @@ function clearBlank() {
   }
 }
 
+// ---------- hint ----------
+
+function useHint() {
+  if (state.locked) return;
+  if (state.hints <= 0) return;
+  var empty = [];
+  for (var i = 0; i < state.filled.length; i++) {
+    if (state.filled[i] === null) empty.push(i);
+  }
+  if (empty.length === 0) return;
+  var pick = empty[Math.floor(Math.random() * empty.length)];
+  state.filled[pick] = state.word[state.blankPos[pick]];
+  state.hints--;
+  state.hintsUsed++;
+  state.selected = pick;
+  paintSelection();
+  updateHUD();
+  setMessage('Hint: one vowel revealed — ' + state.hints + ' left.', '');
+  if (state.filled.indexOf(null) === -1) {
+    setTimeout(checkWord, 250);
+  }
+}
+
 // ---------- checking ----------
 
 function checkWord() {
@@ -177,16 +233,21 @@ function checkWord() {
 function onCorrect() {
   state.locked = true;
   stopTimer();
-  var points = 100 + Math.round(state.timeLeft) * 5 + state.streak * 10;
+  var mult = comboMult(state.streak);
+  var points = (TIER_BASE[state.tier] + Math.round(state.timeLeft) * 5) * mult;
   state.score += points;
   state.streak++;
   if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+  var newMult = comboMult(state.streak);
+  if (newMult > state.bestMult) state.bestMult = newMult;
   state.solved++;
+  state.results[state.caseIndex] = 'solved';
   document.querySelectorAll('#word-row .tile.blank').forEach(function (t) {
     t.classList.remove('selected');
     t.classList.add('correct');
   });
-  setMessage('Correct! +' + points + ' points — the word is ' + state.word + '.', 'good');
+  setMessage('Correct! +' + points + ' points' + (mult > 1 ? ' (combo ×' + mult + ')' : '') +
+    ' — the word is ' + state.word + '.', 'good');
   updateHUD();
   setTimeout(function () {
     state.caseIndex++;
@@ -208,7 +269,7 @@ function onWrong(wrong) {
     wrong.forEach(function (i) { state.filled[i] = null; });
     state.selected = wrong[0];
     state.locked = false;
-    state.timeLeft = TIME_PER_WORD;
+    state.timeLeft = state.timeLimit;
     setMessage('', '');
     paintSelection();
     startTimer();
@@ -220,6 +281,7 @@ function onTimeout() {
   stopTimer();
   state.lives--;
   state.streak = 0;
+  state.results[state.caseIndex] = 'failed';
   // Reveal the word so the player learns it.
   var tiles = document.querySelectorAll('#word-row .tile.blank');
   tiles.forEach(function (t, i) {
@@ -258,18 +320,36 @@ function stopTimer() {
 
 function paintTimer() {
   var fill = $('timer-fill');
-  fill.style.width = (state.timeLeft / TIME_PER_WORD * 100) + '%';
+  fill.style.width = (state.timeLeft / state.timeLimit * 100) + '%';
   fill.classList.toggle('low', state.timeLeft <= 8);
   $('timer-text').textContent = Math.ceil(state.timeLeft) + 's';
 }
 
 // ---------- HUD / end ----------
 
+function paintDots() {
+  var dots = $('case-dots');
+  if (!dots) return;
+  dots.innerHTML = '';
+  state.results.forEach(function (r, i) {
+    var d = document.createElement('span');
+    d.className = 'case-dot ' + r;
+    d.textContent = String(i + 1);
+    dots.appendChild(d);
+  });
+}
+
 function updateHUD() {
   $('hud-score').textContent = state.score;
-  $('hud-streak').textContent = '×' + state.streak;
+  $('hud-combo').textContent = '×' + comboMult(state.streak);
   $('hud-lives').textContent = '♥'.repeat(Math.max(0, state.lives)) + '♡'.repeat(Math.max(0, START_LIVES - state.lives));
   $('hud-case').textContent = (Math.min(state.caseIndex + 1, CASES_PER_GAME)) + ' / ' + CASES_PER_GAME;
+  var hintBtn = $('btn-hint');
+  if (hintBtn) {
+    hintBtn.textContent = 'HINT — reveal a vowel (' + state.hints + ' left)';
+    hintBtn.disabled = state.hints <= 0 || state.locked;
+  }
+  paintDots();
 }
 
 function setMessage(text, kind) {
@@ -286,7 +366,8 @@ function endGame(finished) {
     : 'He got away with the vowels this time. Try again, detective.';
   $('end-score').textContent = state.score;
   $('end-solved').textContent = state.solved + ' / ' + CASES_PER_GAME;
-  $('end-streak').textContent = state.bestStreak;
+  $('end-combo').textContent = '×' + state.bestMult;
+  $('end-hints').textContent = state.hintsUsed;
   $('end-accuracy').textContent = state.attempts === 0
     ? '—'
     : Math.round(state.solved / state.attempts * 100) + '%';
@@ -297,6 +378,7 @@ function endGame(finished) {
 
 $('btn-start').addEventListener('click', startGame);
 $('btn-again').addEventListener('click', startGame);
+$('btn-hint').addEventListener('click', useHint);
 
 document.querySelectorAll('#vowel-tray .vowel-btn').forEach(function (btn) {
   btn.addEventListener('click', function () { fillVowel(btn.dataset.vowel); });

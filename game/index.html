@@ -32,7 +32,8 @@
       <ol>
         <li><b>Read the clue.</b> Each case is a word with its vowels stolen — only the consonants are left.</li>
         <li><b>Fill the blanks.</b> Click a blank, then click a vowel (or just type A E I O U on your keyboard). Backspace clears a blank.</li>
-        <li><b>Beat the thief.</b> Finish the word before the escape timer runs out. Wrong words cost a life — you have 3. Ten cases per game; streaks multiply your points.</li>
+        <li><b>Beat the thief.</b> Finish the word before the escape timer runs out. Wrong words cost a life — you have 3. Ten cases per game: 3 easy, 4 medium, 3 hard — harder words pay more, and solving in a row builds your combo multiplier up to ×3.</li>
+      <li><b>Stuck?</b> You have 2 hints per game: a hint reveals one vowel for free.</li>
       </ol>
       <p class="twist"><b>The twist:</b> you never see the word — only its skeleton and a clue. Every guess is deduction, not spelling.</p>
     </div>
@@ -45,10 +46,12 @@
   <section id="screen-game" class="screen hidden">
     <header class="hud">
       <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
-      <div class="hud-item"><span class="hud-label">STREAK</span><span id="hud-streak" class="hud-value">×0</span></div>
+      <div class="hud-item"><span class="hud-label">COMBO</span><span id="hud-combo" class="hud-value">×1</span></div>
       <div class="hud-item"><span class="hud-label">LIVES</span><span id="hud-lives" class="hud-value hearts">♥♥♥</span></div>
       <div class="hud-item"><span class="hud-label">CASE</span><span id="hud-case" class="hud-value">1 / 10</span></div>
     </header>
+
+    <div id="case-dots" class="case-dots" aria-label="case progress"></div>
 
     <div class="escape">
       <span class="escape-label">THE THIEF IS ESCAPING…</span>
@@ -58,6 +61,7 @@
 
     <div class="clue-box">
       <span class="clue-label">CLUE</span>
+      <p id="case-file" class="case-file"></p>
       <p id="clue-text"></p>
     </div>
 
@@ -73,6 +77,7 @@
       <button class="vowel-btn" data-vowel="U">U</button>
     </div>
     <p class="hint">Click a blank, then a vowel — or type the vowel key. Click a filled blank to clear it.</p>
+    <button id="btn-hint" class="hint-btn">HINT — reveal a vowel (2 left)</button>
   </section>
 
   <!-- ============ END SCREEN ============ -->
@@ -83,7 +88,8 @@
       <div class="final-score"><span class="hud-label">FINAL SCORE</span><span id="end-score">0</span></div>
       <div class="stats">
         <div><span class="hud-label">WORDS SOLVED</span><b id="end-solved">0 / 10</b></div>
-        <div><span class="hud-label">BEST STREAK</span><b id="end-streak">0</b></div>
+        <div><span class="hud-label">BEST COMBO</span><b id="end-combo">×1</b></div>
+        <div><span class="hud-label">HINTS USED</span><b id="end-hints">0</b></div>
         <div><span class="hud-label">ACCURACY</span><b id="end-accuracy">0%</b></div>
       </div>
     </div>

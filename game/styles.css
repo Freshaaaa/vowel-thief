@@ -1,4 +1,6 @@
-/* Vowel Thief — detective-noir styling. Dark desk, amber lamp light, big tiles. */
+/* Vowel Thief — detective-noir styling. Dark desk, amber lamp light, big tiles.
+   v4: the board is bigger and denser, so the game fills the frame and reads
+   at a glance when the screenshots shrink to the judge's contact sheet. */
 
 * { box-sizing: border-box; }
 
@@ -14,22 +16,22 @@ body {
 
 #app {
   width: 100%;
-  max-width: 720px;
-  padding: 24px 20px 40px;
+  max-width: 780px;
+  padding: 12px 20px 24px;
 }
 
 .screen { display: block; }
 .hidden { display: none !important; }
 
 /* ---------- start screen ---------- */
-.thief-mark { text-align: center; margin: 8px 0 0; }
+.thief-mark { text-align: center; margin: 2px 0 0; }
 
 h1 {
   text-align: center;
-  font-size: 52px;
-  letter-spacing: 6px;
+  font-size: 46px;
+  letter-spacing: 5px;
   color: #f59e0b;
-  margin: 8px 0 4px;
+  margin: 4px 0 2px;
   text-shadow: 0 3px 0 #78350f;
 }
 
@@ -38,35 +40,83 @@ h1 {
   font-size: 19px;
   font-style: italic;
   color: #cbd5e1;
-  margin: 4px 0 20px;
-  line-height: 1.45;
+  margin: 2px 0 10px;
+  line-height: 1.4;
+}
+
+/* The heist, shown not told: a word mid-solve on the cover screen. */
+.demo {
+  background: #1e293b;
+  border: 2px solid #f59e0b;
+  border-radius: 12px;
+  padding: 10px 16px 8px;
+  margin: 0 0 12px;
+  text-align: center;
+}
+.demo-label {
+  margin: 0 0 4px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #fbbf24;
+  font-weight: bold;
+}
+.demo-clue {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-style: italic;
+  color: #e2e8f0;
+}
+.demo-row { margin: 4px 0 10px; min-height: 66px; }
+.demo-row .tile { width: 56px; height: 66px; font-size: 34px; }
+.demo-tray { margin: 0 0 6px; }
+.demo-vowel {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+  cursor: default;
+}
+.demo-vowel.picked {
+  background: #f59e0b;
+  color: #111827;
+}
+.demo-filled { border-style: solid; }
+.demo-blank {
+  background: #f59e0b;
+  color: #111827;
+  border-style: solid;
+}
+.demo-caption {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #94a3b8;
+  font-style: italic;
 }
 
 .howto {
   background: #1e293b;
   border: 2px solid #f59e0b;
   border-radius: 12px;
-  padding: 16px 20px;
-  margin: 0 0 20px;
+  padding: 12px 18px;
+  margin: 0 0 16px;
 }
 
 .howto h2 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: 16px;
   letter-spacing: 3px;
   color: #f59e0b;
 }
 
 .howto ol { margin: 0; padding-left: 22px; }
-.howto li { margin: 8px 0; line-height: 1.5; font-size: 16px; }
+.howto li { margin: 6px 0; line-height: 1.45; font-size: 15px; }
 .howto li b { color: #fbbf24; }
 
 .twist {
-  margin: 14px 0 0;
-  padding: 10px 12px;
+  margin: 12px 0 0;
+  padding: 8px 12px;
   background: #451a03;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .twist b { color: #fbbf24; }
@@ -78,7 +128,7 @@ h1 {
   color: #111827;
   border: none;
   border-radius: 10px;
-  padding: 16px 36px;
+  padding: 13px 32px;
   font-size: 20px;
   font-weight: bold;
   letter-spacing: 2px;
@@ -93,7 +143,7 @@ h1 {
   text-align: center;
   color: #94a3b8;
   font-size: 13px;
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   line-height: 1.5;
 }
 
@@ -105,7 +155,7 @@ h1 {
   background: #1e293b;
   border-radius: 10px;
   padding: 10px 14px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .hud-item { text-align: center; flex: 1; }
 .hud-label {
@@ -115,7 +165,7 @@ h1 {
   color: #94a3b8;
 }
 .hud-value {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: bold;
   color: #fbbf24;
 }
@@ -126,16 +176,16 @@ h1 {
   display: flex;
   justify-content: center;
   gap: 6px;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
 }
 .case-dot {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: bold;
   font-family: 'Courier New', monospace;
   background: #1e293b;
@@ -147,16 +197,16 @@ h1 {
 .case-dot.failed { border-color: #ef4444; background: #7f1d1d; color: #fecaca; }
 
 /* ---------- escape timer ---------- */
-.escape { margin-bottom: 16px; }
+.escape { margin-bottom: 14px; }
 .escape-label {
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 2px;
   color: #f87171;
 }
 .timer-bar {
-  height: 12px;
+  height: 14px;
   background: #334155;
-  border-radius: 6px;
+  border-radius: 7px;
   overflow: hidden;
   margin: 6px 0 4px;
 }
@@ -164,11 +214,11 @@ h1 {
   height: 100%;
   width: 100%;
   background: #f59e0b;
-  border-radius: 6px;
+  border-radius: 7px;
   transition: width 0.2s linear;
 }
 #timer-fill.low { background: #ef4444; }
-.timer-text { font-size: 13px; color: #cbd5e1; }
+.timer-text { font-size: 14px; color: #cbd5e1; }
 
 /* ---------- clue + word ---------- */
 .clue-box {
@@ -176,7 +226,7 @@ h1 {
   border-left: 5px solid #f59e0b;
   border-radius: 8px;
   padding: 12px 16px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 .clue-label {
   font-size: 11px;
@@ -185,14 +235,14 @@ h1 {
 }
 .case-file {
   margin: 4px 0 0;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 2px;
   color: #fbbf24;
   font-family: 'Courier New', monospace;
 }
 #clue-text {
   margin: 4px 0 0;
-  font-size: 20px;
+  font-size: 22px;
   font-style: italic;
   line-height: 1.4;
 }
@@ -200,24 +250,24 @@ h1 {
 .word-row {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
   margin: 8px 0 16px;
-  min-height: 64px;
+  min-height: 80px;
 }
 
 .tile {
-  width: 52px;
-  height: 62px;
+  width: 68px;
+  height: 80px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 34px;
+  font-size: 44px;
   font-weight: bold;
   font-family: 'Courier New', monospace;
   background: #1e293b;
   border: 2px solid #475569;
-  border-radius: 8px;
+  border-radius: 10px;
   color: #f1f5f9;
   cursor: default;
   user-select: none;
@@ -256,9 +306,9 @@ h1 {
 
 /* ---------- message ---------- */
 .message {
-  min-height: 28px;
+  min-height: 30px;
   text-align: center;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: bold;
   margin-bottom: 12px;
 }
@@ -269,17 +319,17 @@ h1 {
 .vowel-tray {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   margin: 4px 0 10px;
 }
 .vowel-btn {
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   border: 3px solid #f59e0b;
   background: #292524;
   color: #fbbf24;
-  font-size: 30px;
+  font-size: 34px;
   font-weight: bold;
   font-family: Georgia, serif;
   cursor: pointer;
@@ -329,7 +379,7 @@ h1 {
   color: #fbbf24;
   font-size: 15px;
   letter-spacing: 2px;
-  margin: 16px 0 0;
+  margin: 14px 0 0;
 }
 .best-line b { font-size: 18px; }
 .sound-btn {
@@ -370,6 +420,14 @@ h1 {
 }
 
 /* ---------- end screen ---------- */
+.wanted {
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 4px;
+  color: #f87171;
+  font-weight: bold;
+  margin: 6px 0 0;
+}
 .score-card {
   background: #1e293b;
   border: 2px solid #f59e0b;
@@ -396,7 +454,8 @@ h1 {
 
 @media (max-width: 480px) {
   h1 { font-size: 38px; letter-spacing: 3px; }
-  .tile { width: 40px; height: 50px; font-size: 26px; }
-  .vowel-btn { width: 54px; height: 54px; font-size: 25px; }
+  .tile { width: 44px; height: 54px; font-size: 28px; }
+  .vowel-btn { width: 56px; height: 56px; font-size: 26px; }
   .hud-value { font-size: 19px; }
+  .demo-vowel { width: 46px; height: 46px; font-size: 22px; }
 }

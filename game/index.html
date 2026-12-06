@@ -13,7 +13,7 @@
   <!-- ============ START SCREEN ============ -->
   <section id="screen-start" class="screen">
     <div class="thief-mark" aria-hidden="true">
-      <svg viewBox="0 0 120 120" width="96" height="96">
+      <svg viewBox="0 0 120 120" width="64" height="64">
         <circle cx="60" cy="46" r="26" fill="#f59e0b"/>
         <rect x="34" y="38" width="52" height="12" rx="6" fill="#111827"/>
         <circle cx="50" cy="44" r="4" fill="#fff"/>
@@ -25,16 +25,36 @@
       </svg>
     </div>
     <h1>VOWEL THIEF</h1>
-    <p class="tagline">A thief stole every vowel in town.<br>Restore the words. Catch the thief.</p>
+    <p class="tagline">A thief stole every vowel in town — restore the words, catch the thief.</p>
+
+    <!-- The heist, shown not told: a word mid-solve, right on the cover. -->
+    <div class="demo">
+      <p class="demo-label">THE HEIST — THE THIEF STOLE THE VOWELS. PUT THEM BACK.</p>
+      <p class="demo-clue">“A place where plants and flowers grow”</p>
+      <div class="word-row demo-row" aria-label="demo word">
+        <div class="tile">G</div>
+        <div class="tile blank filled demo-filled">A</div>
+        <div class="tile">R</div>
+        <div class="tile">D</div>
+        <div class="tile blank selected demo-blank">E</div>
+        <div class="tile">N</div>
+      </div>
+      <div class="vowel-tray demo-tray" aria-hidden="true">
+        <span class="vowel-btn demo-vowel">A</span>
+        <span class="vowel-btn demo-vowel picked">E</span>
+        <span class="vowel-btn demo-vowel">I</span>
+        <span class="vowel-btn demo-vowel">O</span>
+        <span class="vowel-btn demo-vowel">U</span>
+      </div>
+      <p class="demo-caption">GARDEN — the A is back home, the E is going in. That is the whole game.</p>
+    </div>
 
     <div class="howto">
       <h2>HOW TO PLAY</h2>
       <ol>
         <li><b>Read the clue.</b> Each case is a word with its vowels stolen — only the consonants are left.</li>
-        <li><b>Fill the blanks.</b> Click a blank, then click a vowel (or just type A E I O U on your keyboard). Backspace clears a blank.</li>
-        <li><b>Beat the thief.</b> Finish the word before the escape timer runs out. Wrong words cost a life — you have 3. Ten cases per game: 3 easy, 4 medium, 3 hard — harder words pay more, and solving in a row builds your combo multiplier up to ×3.</li>
-      <li><b>Watch for anagrams.</b> Cases 3, 6 and 9 are scrambled: the thief jumbled the whole word. Click the letters in order to rebuild it — or just type the word.</li>
-      <li><b>Stuck?</b> You have 2 hints per game: a hint reveals one vowel (or places one letter in an anagram) for free.</li>
+        <li><b>Fill the blanks.</b> Click a blank, then a vowel — or just type A E I O U. Backspace clears. Enter checks.</li>
+        <li><b>Beat the thief.</b> Finish before the escape timer runs out — wrong words cost a life (3 lives). Ten cases: 3 easy, 4 medium, 3 hard; harder pays more, streaks build a combo up to ×3. Cases 3, 6, 9 are anagrams: rebuild the jumbled word. 2 hints per game.</li>
       </ol>
       <p class="twist"><b>The twist:</b> you never see the word — only its skeleton and a clue. Every guess is deduction, not spelling.</p>
     </div>
@@ -92,6 +112,7 @@
 
   <!-- ============ END SCREEN ============ -->
   <section id="screen-end" class="screen hidden">
+    <p class="wanted">WANTED — THE VOWEL THIEF</p>
     <h1 id="end-title">CASE CLOSED!</h1>
     <p class="tagline" id="end-subtitle">The thief is behind bars. Every vowel is home.</p>
     <div class="score-card">
@@ -109,6 +130,10 @@
 
 </div>
 <script src="words.js"></script>
+<script src="state.js"></script>
+<script src="sound.js"></script>
+<script src="render.js"></script>
+<script src="anagram.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

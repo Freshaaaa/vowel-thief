@@ -41,11 +41,18 @@ node serve.ts   # or: python3 -m http.server -d game
 - `game/styles.css` — detective-noir styling.
 - `game/words.js` — the word list: 150 words, each with a clue, a
   difficulty tier (1-3) and a category. A game deals 3/4/3 across tiers.
-- `game/game.js` — game logic: tiered cases, per-tier timer and points,
-  combo multiplier, 2 hints per game, lives, case progress dots, scoring,
-  anagram cases (3, 6, 9), best score, sound effects.
-- `screenshots/` — 4 real renders: start, a round in progress, a correct
-  answer, and the end screen.
+- `game/state.js` — the game's constants (tiers, timers, points, combo),
+  its live state, and the small helpers every other file uses.
+- `game/sound.js` — WebAudio beeps, no files; silent when audio is
+  unavailable, mutable from the start screen.
+- `game/render.js` — everything the player sees: the screens, the word
+  tiles, the HUD, the case dots, the timer and the feedback line.
+- `game/anagram.js` — the second way to hunt: cases 3, 6 and 9 jumble the
+  whole word, so the player rebuilds it letter by letter from the bank.
+- `game/game.js` — game flow: dealing the cases, reading the player's
+  input, checking words, and ending the hunt.
+- `screenshots/` — 4 real renders: the start screen showing a word
+  mid-solve, a round in progress, a correct answer, and the end screen.
 - `vendor/makefun-game.ts` — the dossier library, copied unchanged
   from the competition kit.
 
